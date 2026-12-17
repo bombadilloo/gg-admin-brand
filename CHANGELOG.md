@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0
+
+- Renamed everywhere to Good WP: plugin slug and folder `good-wp`, main file `good-wp.php`,
+  release zip `good-wp.zip`, repository `bombadilloo/good-wp`, per-site settings file
+  `wp-content/good-wp-config.php`, and internal prefixes (`good_wp_`, `GOOD_WP_`, `gwp-`).
+
 ## 3.2.1
 
 - Renamed to Good WP, with a description that reflects what it does: a better WordPress admin experience.
@@ -17,7 +23,7 @@
 
 - Standalone plugin (was a must-use plugin), hidden from clients' Plugins screen.
 - Updates from the private GitHub repository, with signed release packages.
-- Per-site settings in `wp-content/gg-admin-brand-config.php`, kept across updates.
+- Per-site settings in `wp-content/good-wp-config.php`, kept across updates.
 
 ## 3.0.0
 

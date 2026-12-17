@@ -13,41 +13,41 @@
  */
 
 :root {
-  --e-context-primary-color: var(--gg-primary); /* Elementor admin notices */
+  --e-context-primary-color: var(--gwp-primary); /* Elementor admin notices */
 }
 
 /* ------------------------------------------------------------------ Base */
 body.wp-admin,
 .wp-admin .wp-core-ui {
-  font-family: var(--gg-font);
-  color: var(--gg-text);
+  font-family: var(--gwp-font);
+  color: var(--gwp-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body.wp-admin #wpwrap {
-  background: var(--gg-bg-glow), var(--gg-bg);
+  background: var(--gwp-bg-glow), var(--gwp-bg);
   background-repeat: no-repeat;
 }
 
 body.wp-admin ::selection {
-  background: var(--gg-primary-tint-2);
-  color: var(--gg-ink);
+  background: var(--gwp-primary-tint-2);
+  color: var(--gwp-ink);
 }
 
 body.wp-admin {
-  accent-color: var(--gg-primary);
-  caret-color: var(--gg-primary);
-  scrollbar-color: var(--gg-stroke-strong) transparent;
+  accent-color: var(--gwp-primary);
+  caret-color: var(--gwp-primary);
+  scrollbar-color: var(--gwp-stroke-strong) transparent;
 }
 
 /* Headings */
 .wp-admin #wpbody-content .wrap h1,
 .wp-admin #wpbody-content .wrap > h2 {
-  font-family: var(--gg-font);
+  font-family: var(--gwp-font);
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
 }
 
 .wp-admin #wpbody-content .wrap h1 {
@@ -61,7 +61,7 @@ body.wp-admin {
 
 .wp-admin #wpbody-content h2,
 .wp-admin #wpbody-content h3 {
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-weight: 700;
 }
 
@@ -72,7 +72,7 @@ body.wp-admin {
 
 .wp-admin .description,
 .wp-admin p.description {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
 /* Hidden by design: the scheme is fixed to Good Going for every user. */
@@ -82,20 +82,20 @@ body.wp-admin {
 
 /* ------------------------------------------------------------- Admin bar */
 #wpadminbar {
-  font-family: var(--gg-font);
+  font-family: var(--gwp-font);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 #wpadminbar .menupop .ab-sub-wrapper {
-  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
-  box-shadow: var(--gg-shadow-lg);
+  border-radius: 0 0 var(--gwp-radius-md) var(--gwp-radius-md);
+  box-shadow: var(--gwp-shadow-lg);
 }
 
 /* --------------------------------------------------------------- Sidebar */
 #adminmenuback,
 #adminmenuwrap,
 #adminmenu {
-  background: var(--gg-ink);
+  background: var(--gwp-ink);
 }
 
 #adminmenu {
@@ -104,7 +104,7 @@ body.wp-admin {
 
 #adminmenu .wp-menu-name,
 #adminmenu .wp-submenu a {
-  font-family: var(--gg-font);
+  font-family: var(--gwp-font);
 }
 
 /* No notch arrows: the rounded highlight already marks the current item. */
@@ -123,7 +123,7 @@ ul#adminmenu > li.current > a.current::after,
 }
 
 #adminmenu li.menu-top > a.menu-top {
-  transition: background-color var(--gg-fast) var(--gg-ease), color var(--gg-fast) var(--gg-ease);
+  transition: background-color var(--gwp-fast) var(--gwp-ease), color var(--gwp-fast) var(--gwp-ease);
 }
 
 /* Hover keeps the dark panel and lights the item softly. */
@@ -136,20 +136,20 @@ ul#adminmenu > li.current > a.current::after,
 #adminmenu li.menu-top:hover > a.menu-top,
 #adminmenu li.opensub > a.menu-top,
 #adminmenu li > a.menu-top:focus {
-  background-color: var(--gg-ink-hover);
+  background-color: var(--gwp-ink-hover);
   color: #fff;
 }
 
 #adminmenu li.menu-top:hover div.wp-menu-image::before,
 #adminmenu li.opensub div.wp-menu-image::before,
 #adminmenu li > a.menu-top:focus div.wp-menu-image::before {
-  color: var(--gg-primary-light);
+  color: var(--gwp-primary-light);
 }
 
 /* Current item: filled brand pill with a little depth. */
 #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
 #adminmenu li.current a.menu-top {
-  background: var(--gg-primary);
+  background: var(--gwp-primary);
   box-shadow: 0 4px 14px -4px rgba(85, 44, 183, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   color: #fff;
 }
@@ -166,14 +166,14 @@ ul#adminmenu > li.current > a.current::after,
 }
 
 #adminmenu .wp-submenu a {
-  border-radius: var(--gg-radius-sm);
+  border-radius: var(--gwp-radius-sm);
   color: #CEC7DB;
-  transition: color var(--gg-fast) var(--gg-ease), background-color var(--gg-fast) var(--gg-ease);
+  transition: color var(--gwp-fast) var(--gwp-ease), background-color var(--gwp-fast) var(--gwp-ease);
 }
 
 #adminmenu .wp-submenu a:hover,
 #adminmenu .wp-submenu a:focus {
-  background: var(--gg-ink-hover);
+  background: var(--gwp-ink-hover);
   color: #fff;
 }
 
@@ -185,17 +185,17 @@ ul#adminmenu > li.current > a.current::after,
 
 /* Fly-out submenus (hovering a closed section) float as a dark card. */
 #adminmenu .wp-not-current-submenu .wp-submenu {
-  background: var(--gg-ink-2);
-  border-radius: var(--gg-radius-md);
-  box-shadow: var(--gg-shadow-lg);
+  background: var(--gwp-ink-2);
+  border-radius: var(--gwp-radius-md);
+  box-shadow: var(--gwp-shadow-lg);
   padding: 6px;
 }
 
 /* Count bubbles */
 #adminmenu .awaiting-mod,
 #adminmenu .update-plugins {
-  background: var(--gg-primary-light);
-  color: var(--gg-ink);
+  background: var(--gwp-primary-light);
+  color: var(--gwp-ink);
   font-weight: 700;
 }
 
@@ -203,14 +203,14 @@ ul#adminmenu > li.current > a.current::after,
 #adminmenu li a.wp-has-current-submenu .update-plugins,
 #adminmenu li.current a .update-plugins {
   background: #fff;
-  color: var(--gg-primary);
+  color: var(--gwp-primary);
 }
 
 /* Rounded, floating items on the full-width menu only (folded menu stays core). */
 @media screen and (min-width: 961px) {
   body:not(.folded) #adminmenu li.menu-top > a.menu-top {
     margin: 1px 8px;
-    border-radius: var(--gg-radius-md);
+    border-radius: var(--gwp-radius-md);
   }
 
   body:not(.folded) #adminmenu .wp-menu-name {
@@ -231,7 +231,7 @@ ul#adminmenu > li.current > a.current::after,
 
   body:not(.folded) #collapse-button {
     margin: 4px 8px;
-    border-radius: var(--gg-radius-md);
+    border-radius: var(--gwp-radius-md);
     width: calc(100% - 16px);
   }
 }
@@ -240,28 +240,28 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui .button,
 .wp-core-ui .button-secondary,
 .wrap .page-title-action {
-  border: 1px solid var(--gg-primary-tint-2);
-  border-radius: var(--gg-radius-md);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-sm);
-  color: var(--gg-primary);
-  font-family: var(--gg-font);
+  border: 1px solid var(--gwp-primary-tint-2);
+  border-radius: var(--gwp-radius-md);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-sm);
+  color: var(--gwp-primary);
+  font-family: var(--gwp-font);
   font-weight: 600;
-  transition: background-color var(--gg-fast) var(--gg-ease), border-color var(--gg-fast) var(--gg-ease),
-              color var(--gg-fast) var(--gg-ease), box-shadow var(--gg-fast) var(--gg-ease);
+  transition: background-color var(--gwp-fast) var(--gwp-ease), border-color var(--gwp-fast) var(--gwp-ease),
+              color var(--gwp-fast) var(--gwp-ease), box-shadow var(--gwp-fast) var(--gwp-ease);
 }
 
 .wp-core-ui .button:hover,
 .wp-core-ui .button-secondary:hover,
 .wrap .page-title-action:hover {
-  border-color: var(--gg-primary-light);
-  background: var(--gg-primary-tint);
-  color: var(--gg-primary-hover);
+  border-color: var(--gwp-primary-light);
+  background: var(--gwp-primary-tint);
+  color: var(--gwp-primary-hover);
 }
 
 .wp-core-ui .button:active,
 .wp-core-ui .button-secondary:active {
-  background: var(--gg-primary-tint-2);
+  background: var(--gwp-primary-tint-2);
   box-shadow: none;
 }
 
@@ -273,17 +273,17 @@ ul#adminmenu > li.current > a.current::after,
 
 /* Primary: filled brand, soft depth, darker on hover. */
 .wp-core-ui .button-primary {
-  border-color: var(--gg-primary);
-  background: var(--gg-primary);
-  box-shadow: var(--gg-shadow-button);
+  border-color: var(--gwp-primary);
+  background: var(--gwp-primary);
+  box-shadow: var(--gwp-shadow-button);
   color: #fff;
   font-weight: 700;
 }
 
 .wp-core-ui .button-primary:hover,
 .wp-core-ui .button-primary:focus {
-  border-color: var(--gg-primary-hover);
-  background: var(--gg-primary-hover);
+  border-color: var(--gwp-primary-hover);
+  background: var(--gwp-primary-hover);
   color: #fff;
 }
 
@@ -295,7 +295,7 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui .button:focus,
 .wp-core-ui .button-primary:focus,
 .wrap .page-title-action:focus {
-  box-shadow: var(--gg-focus-ring);
+  box-shadow: var(--gwp-focus-ring);
   outline: 2px solid transparent;
 }
 
@@ -305,8 +305,8 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui .button-primary:disabled,
 .wp-core-ui .button-primary[disabled],
 .wp-core-ui .button-primary.disabled {
-  border-color: var(--gg-stroke) !important;
-  background: var(--gg-surface-2) !important;
+  border-color: var(--gwp-stroke) !important;
+  background: var(--gwp-surface-2) !important;
   box-shadow: none !important;
   color: #A69FB6 !important;
 }
@@ -315,12 +315,12 @@ ul#adminmenu > li.current > a.current::after,
   border: 0;
   background: none;
   box-shadow: none;
-  color: var(--gg-primary);
+  color: var(--gwp-primary);
 }
 
 /* Elementor admin notice buttons: readable labels, no underline. */
 .e-notice .e-button {
-  border-radius: var(--gg-radius-md);
+  border-radius: var(--gwp-radius-md);
   text-decoration: none;
 }
 
@@ -331,7 +331,7 @@ ul#adminmenu > li.current > a.current::after,
 
 /* Block editor primary buttons (colour comes from the scheme). */
 .components-button.is-primary {
-  border-radius: var(--gg-radius-md);
+  border-radius: var(--gwp-radius-md);
   font-weight: 700;
 }
 
@@ -350,13 +350,13 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui input[type="time"],
 .wp-core-ui select,
 .wp-core-ui textarea {
-  border-color: var(--gg-stroke-strong);
-  border-radius: var(--gg-radius-md);
-  background-color: var(--gg-surface);
+  border-color: var(--gwp-stroke-strong);
+  border-radius: var(--gwp-radius-md);
+  background-color: var(--gwp-surface);
   box-shadow: none;
-  color: var(--gg-text);
-  font-family: var(--gg-font);
-  transition: border-color var(--gg-fast) var(--gg-ease), box-shadow var(--gg-fast) var(--gg-ease);
+  color: var(--gwp-text);
+  font-family: var(--gwp-font);
+  transition: border-color var(--gwp-fast) var(--gwp-ease), box-shadow var(--gwp-fast) var(--gwp-ease);
 }
 
 .wp-core-ui input[type="text"]:hover,
@@ -366,7 +366,7 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui input[type="password"]:hover,
 .wp-core-ui select:hover,
 .wp-core-ui textarea:hover {
-  border-color: var(--gg-primary-light);
+  border-color: var(--gwp-primary-light);
 }
 
 .wp-core-ui input[type="text"]:focus,
@@ -381,13 +381,13 @@ ul#adminmenu > li.current > a.current::after,
 .wp-core-ui input[type="time"]:focus,
 .wp-core-ui select:focus,
 .wp-core-ui textarea:focus {
-  border-color: var(--gg-primary);
-  box-shadow: var(--gg-field-ring);
+  border-color: var(--gwp-primary);
+  box-shadow: var(--gwp-field-ring);
   outline: 2px solid transparent;
 }
 
 .wp-core-ui select:hover {
-  color: var(--gg-text);
+  color: var(--gwp-text);
 }
 
 .wp-core-ui input::placeholder,
@@ -397,23 +397,23 @@ ul#adminmenu > li.current > a.current::after,
 
 .wp-core-ui input[type="checkbox"],
 .wp-core-ui input[type="radio"] {
-  border-color: var(--gg-stroke-strong);
+  border-color: var(--gwp-stroke-strong);
   box-shadow: none;
 }
 
 .wp-core-ui input[type="checkbox"] {
-  border-radius: var(--gg-radius-sm);
+  border-radius: var(--gwp-radius-sm);
 }
 
 .wp-core-ui input[type="checkbox"]:checked,
 .wp-core-ui input[type="radio"]:checked {
-  border-color: var(--gg-primary);
+  border-color: var(--gwp-primary);
 }
 
 .wp-core-ui input[type="checkbox"]:focus,
 .wp-core-ui input[type="radio"]:focus {
-  border-color: var(--gg-primary);
-  box-shadow: var(--gg-field-ring);
+  border-color: var(--gwp-primary);
+  box-shadow: var(--gwp-field-ring);
 }
 
 .acf-field input[type="text"],
@@ -422,28 +422,28 @@ ul#adminmenu > li.current > a.current::after,
 .acf-field input[type="number"],
 .acf-field textarea,
 .acf-field select {
-  border-color: var(--gg-stroke-strong);
-  border-radius: var(--gg-radius-md);
+  border-color: var(--gwp-stroke-strong);
+  border-radius: var(--gwp-radius-md);
 }
 
 /* ------------------------------------------------------------- Cards */
 .wp-admin .postbox,
 .wp-admin .card,
 .wp-admin .stuffbox {
-  border: 1px solid var(--gg-stroke);
-  border-radius: var(--gg-radius-lg);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-md);
+  border: 1px solid var(--gwp-stroke);
+  border-radius: var(--gwp-radius-lg);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-md);
 }
 
 .wp-admin .postbox .postbox-header {
-  border-bottom: 1px solid var(--gg-stroke);
+  border-bottom: 1px solid var(--gwp-stroke);
 }
 
 .wp-admin .postbox .postbox-header .hndle,
 .wp-admin .postbox h2.hndle {
   padding-left: 18px;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.005em;
@@ -456,7 +456,7 @@ ul#adminmenu > li.current > a.current::after,
 .wp-admin .postbox .handle-order-higher,
 .wp-admin .postbox .handle-order-lower,
 .wp-admin .postbox .handlediv {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
   box-shadow: none;
 }
 
@@ -466,66 +466,66 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
   visibility: hidden;
 }
 
-/* "Nyt fra Good Going" widget (gg_wl_news_widget in includes/white-label.php) */
-#gg_news .postbox-header .hndle {
+/* "Nyt fra Good Going" widget (good_wp_news_widget in includes/white-label.php) */
+#good_wp_news .postbox-header .hndle {
   justify-content: flex-start;
   gap: 8px;
 }
 
-.gg-news__icon {
+.gwp-news__icon {
   width: 18px;
   height: 18px;
   border-radius: 50%;
 }
 
-.gg-news__intro,
-.gg-news__empty {
+.gwp-news__intro,
+.gwp-news__empty {
   margin: 8px 0 4px;
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
-.gg-news__list {
+.gwp-news__list {
   margin: 0;
 }
 
-.gg-news__item {
+.gwp-news__item {
   margin: 0;
   padding: 14px 0;
 }
 
-.gg-news__item + .gg-news__item {
-  border-top: 1px solid var(--gg-stroke);
+.gwp-news__item + .gwp-news__item {
+  border-top: 1px solid var(--gwp-stroke);
 }
 
-.gg-news__item:last-child {
+.gwp-news__item:last-child {
   padding-bottom: 4px;
 }
 
-.wp-admin #gg_news .gg-news__title {
+.wp-admin #good_wp_news .gwp-news__title {
   display: block;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
 }
 
-.wp-admin #gg_news .gg-news__title:hover,
-.wp-admin #gg_news .gg-news__title:focus {
-  color: var(--gg-primary);
+.wp-admin #good_wp_news .gwp-news__title:hover,
+.wp-admin #good_wp_news .gwp-news__title:focus {
+  color: var(--gwp-primary);
   text-decoration: underline;
 }
 
-.gg-news__date {
+.gwp-news__date {
   display: block;
   margin-top: 2px;
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
   font-size: 12px;
 }
 
-.gg-news__excerpt {
+.gwp-news__excerpt {
   margin: 6px 0 0;
-  color: var(--gg-text);
+  color: var(--gwp-text);
   line-height: 1.55;
 }
 
@@ -534,34 +534,34 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
 .wp-admin .notice,
 .wp-admin div.error,
 .wp-admin div.updated {
-  border: 1px solid var(--gg-info-border);
-  border-radius: var(--gg-radius-lg);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-sm);
+  border: 1px solid var(--gwp-info-border);
+  border-radius: var(--gwp-radius-lg);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-sm);
   padding-left: 16px;
   padding-right: 16px;
 }
 
 .wp-admin .notice-success,
 .wp-admin div.updated {
-  border-color: var(--gg-success-border);
-  background: var(--gg-success-bg);
+  border-color: var(--gwp-success-border);
+  background: var(--gwp-success-bg);
 }
 
 .wp-admin .notice-warning {
-  border-color: var(--gg-warning-border);
-  background: var(--gg-warning-bg);
+  border-color: var(--gwp-warning-border);
+  background: var(--gwp-warning-bg);
 }
 
 .wp-admin .notice-error,
 .wp-admin div.error {
-  border-color: var(--gg-error-border);
-  background: var(--gg-error-bg);
+  border-color: var(--gwp-error-border);
+  background: var(--gwp-error-bg);
 }
 
 .wp-admin .notice-info {
-  border-color: var(--gg-info-border);
-  background: var(--gg-info-bg);
+  border-color: var(--gwp-info-border);
+  background: var(--gwp-info-bg);
 }
 
 .wp-admin .notice.is-dismissible {
@@ -569,14 +569,14 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
 }
 
 .wp-admin .notice-dismiss::before {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
 /* ---------------------------------------------------------------- Tables */
 .wp-admin table.widefat {
-  border: 1px solid var(--gg-stroke);
-  border-radius: var(--gg-radius-lg);
-  box-shadow: var(--gg-shadow-md);
+  border: 1px solid var(--gwp-stroke);
+  border-radius: var(--gwp-radius-lg);
+  box-shadow: var(--gwp-shadow-md);
   overflow: hidden;
 }
 
@@ -584,15 +584,15 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
 .wp-admin table.widefat thead td,
 .wp-admin table.widefat tfoot th,
 .wp-admin table.widefat tfoot td {
-  border-color: var(--gg-stroke);
-  background: var(--gg-surface-2);
-  color: var(--gg-text-muted);
+  border-color: var(--gwp-stroke);
+  background: var(--gwp-surface-2);
+  color: var(--gwp-text-muted);
   font-weight: 600;
 }
 
 .wp-admin table.widefat thead th a,
 .wp-admin table.widefat tfoot th a {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
 .wp-admin table.widefat td,
@@ -604,11 +604,11 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
 .wp-admin .striped > tbody > :nth-child(odd),
 .wp-admin ul.striped > :nth-child(odd),
 .wp-admin .alternate {
-  background: var(--gg-surface);
+  background: var(--gwp-surface);
 }
 
 .wp-admin table.widefat > tbody > tr > * {
-  border-top: 1px solid var(--gg-stroke);
+  border-top: 1px solid var(--gwp-stroke);
 }
 
 .wp-admin table.widefat > tbody > tr:first-child > * {
@@ -620,12 +620,12 @@ body.index-php #dashboard-widgets .postbox-container .empty-container {
 }
 
 .wp-admin .wp-list-table .row-title {
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-weight: 700;
 }
 
 .wp-admin .wp-list-table .row-title:hover {
-  color: var(--gg-primary);
+  color: var(--gwp-primary);
 }
 
 table.fixed {
@@ -634,27 +634,27 @@ table.fixed {
 
 /* Filter links above list tables (Alle | Udgivne ...) */
 .wp-admin .subsubsub a {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
 .wp-admin .subsubsub a.current {
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-weight: 700;
 }
 
 /* ----------------------------------------------------- Screen options tab */
 #screen-meta-links .show-settings {
-  border-color: var(--gg-stroke);
-  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-sm);
-  color: var(--gg-text-muted);
+  border-color: var(--gwp-stroke);
+  border-radius: 0 0 var(--gwp-radius-md) var(--gwp-radius-md);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-sm);
+  color: var(--gwp-text-muted);
 }
 
 #screen-meta {
-  border-color: var(--gg-stroke);
-  border-radius: 0 0 var(--gg-radius-lg) var(--gg-radius-lg);
-  box-shadow: var(--gg-shadow-md);
+  border-color: var(--gwp-stroke);
+  border-radius: 0 0 var(--gwp-radius-lg) var(--gwp-radius-lg);
+  box-shadow: var(--gwp-shadow-md);
 }
 
 /* ----------------------------------------------------------------- Media */
@@ -664,30 +664,30 @@ table.fixed {
 
 .wp-core-ui .attachment-preview,
 .wp-core-ui .attachment .thumbnail {
-  border-radius: var(--gg-radius-md);
-  background: var(--gg-primary-tint);
+  border-radius: var(--gwp-radius-md);
+  background: var(--gwp-primary-tint);
 }
 
 .wp-core-ui .attachment.details .attachment-preview,
 .wp-core-ui .attachment:focus .attachment-preview {
-  box-shadow: inset 0 0 0 3px var(--gg-surface), inset 0 0 0 6px var(--gg-primary);
+  box-shadow: inset 0 0 0 3px var(--gwp-surface), inset 0 0 0 6px var(--gwp-primary);
 }
 
 .media-frame-content,
 .media-modal-content {
-  font-family: var(--gg-font);
+  font-family: var(--gwp-font);
 }
 
 .media-modal-content {
-  border-radius: var(--gg-radius-lg);
+  border-radius: var(--gwp-radius-lg);
   overflow: hidden;
 }
 
 /* ------------------------------------------------- Menus, themes, panels */
 .theme-browser .theme {
-  border: 1px solid var(--gg-stroke);
-  border-radius: var(--gg-radius-lg);
-  box-shadow: var(--gg-shadow-md);
+  border: 1px solid var(--gwp-stroke);
+  border-radius: var(--gwp-radius-lg);
+  box-shadow: var(--gwp-shadow-md);
   overflow: hidden;
 }
 
@@ -701,91 +701,91 @@ table.fixed {
 .menu-edit,
 .manage-menus,
 .menu-item-bar .menu-item-handle {
-  border-color: var(--gg-stroke);
-  border-radius: var(--gg-radius-md);
+  border-color: var(--gwp-stroke);
+  border-radius: var(--gwp-radius-md);
 }
 
 #nav-menu-header {
-  border-radius: var(--gg-radius-md) var(--gg-radius-md) 0 0;
+  border-radius: var(--gwp-radius-md) var(--gwp-radius-md) 0 0;
 }
 
 #nav-menu-footer {
-  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
+  border-radius: 0 0 var(--gwp-radius-md) var(--gwp-radius-md);
 }
 
 /* ---------------------------------------------------------------- Footer */
-/* Markup comes from gg_admin_brand_footer() in gg-admin-brand.php. */
+/* Markup comes from good_wp_footer() in good-wp.php. */
 #wpfooter {
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
 }
 
-.gg-footer {
+.gwp-footer {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gg-text-muted);
+  color: var(--gwp-text-muted);
   font-size: 13px;
   font-style: normal;
 }
 
-.gg-footer a {
+.gwp-footer a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-weight: 700;
   text-decoration: none;
 }
 
-.gg-footer a:hover,
-.gg-footer a:focus {
-  color: var(--gg-primary);
+.gwp-footer a:hover,
+.gwp-footer a:focus {
+  color: var(--gwp-primary);
 }
 
-.gg-footer img {
+.gwp-footer img {
   width: 24px;
   height: 24px;
 }
 
 /* -------------------------------------------------------- Welcome widget */
-/* Markup comes from gg_admin_brand_welcome_widget() in gg-admin-brand.php. */
-#gg_welcome {
-  border-color: var(--gg-primary-tint-2);
+/* Markup comes from good_wp_welcome_widget() in good-wp.php. */
+#good_wp_welcome {
+  border-color: var(--gwp-primary-tint-2);
   background:
     radial-gradient(520px 220px at 100% 0%, rgba(179, 148, 255, 0.28), transparent 70%),
     linear-gradient(180deg, #FFFFFF 0%, #FAF7FF 100%);
 }
 
-.gg-welcome {
+.gwp-welcome {
   display: flex;
   align-items: flex-start;
   gap: 18px;
   padding-top: 8px;
 }
 
-.gg-welcome__logo {
+.gwp-welcome__logo {
   flex: none;
   width: 64px;
   height: 64px;
 }
 
-.gg-welcome__title {
+.gwp-welcome__title {
   margin: 0 0 6px;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
 
-.gg-welcome p {
+.gwp-welcome p {
   margin: 0 0 8px;
-  color: var(--gg-text);
+  color: var(--gwp-text);
   font-size: 14px;
   line-height: 1.55;
 }
 
-.gg-welcome__contact {
+.gwp-welcome__contact {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -803,30 +803,30 @@ table.fixed {
 
 /* Elementor's notices bring their own thick left bar - match the other notices. */
 .wp-admin .notice.e-notice {
-  border: 1px solid var(--gg-stroke);
+  border: 1px solid var(--gwp-stroke);
   padding-left: 0;
   overflow: hidden;
 }
 
 .wp-admin .notice.e-notice .e-notice__aside {
-  background: var(--gg-primary-tint);
+  background: var(--gwp-primary-tint);
 }
 
 /* ------------------------------------------------------ Settings sections */
 /* Each settings table becomes a card, matching the dashboard and list tables. */
 .wp-admin #wpbody-content .wrap .form-table {
-  border: 1px solid var(--gg-stroke);
+  border: 1px solid var(--gwp-stroke);
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: var(--gg-radius-lg);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-md);
+  border-radius: var(--gwp-radius-lg);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-md);
   margin-bottom: 8px;
 }
 
 .wp-admin #wpbody-content .wrap .form-table > tbody > tr > th {
   padding-left: 22px;
-  color: var(--gg-ink);
+  color: var(--gwp-ink);
   font-weight: 700;
 }
 
@@ -835,7 +835,7 @@ table.fixed {
 }
 
 .wp-admin #wpbody-content .wrap .form-table > tbody > tr + tr > * {
-  border-top: 1px solid var(--gg-stroke);
+  border-top: 1px solid var(--gwp-stroke);
 }
 
 .wp-admin #wpbody-content .wrap h2 + .form-table,
@@ -845,10 +845,10 @@ table.fixed {
 
 /* Filter bars (media library, themes, plugins) */
 .wp-admin .wp-filter {
-  border: 1px solid var(--gg-stroke);
-  border-radius: var(--gg-radius-lg);
-  background: var(--gg-surface);
-  box-shadow: var(--gg-shadow-md);
+  border: 1px solid var(--gwp-stroke);
+  border-radius: var(--gwp-radius-lg);
+  background: var(--gwp-surface);
+  box-shadow: var(--gwp-shadow-md);
 }
 
 /* ------------------------------------------------ Sidebar: width, weight, icons */
@@ -895,7 +895,7 @@ table.fixed {
 
 #adminmenu a:focus-visible,
 #collapse-button:focus-visible {
-  outline: 2px solid var(--gg-primary-light);
+  outline: 2px solid var(--gwp-primary-light);
   outline-offset: -2px;
 }
 

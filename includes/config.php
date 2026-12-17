@@ -32,7 +32,7 @@ return array(
 	 * Dashboard widgets that are kept for everyone. Every other widget
 	 * (WordPress, Elementor, Rank Math, WP Mail SMTP...) is removed.
 	 */
-	'dashboard_keep'       => array( 'gg_welcome', 'gg_news' ),
+	'dashboard_keep'       => array( 'good_wp_welcome', 'good_wp_news' ),
 
 	/* Sidebar menus hidden from clients (top-level menu slugs). */
 	'client_hidden_menus'  => array(

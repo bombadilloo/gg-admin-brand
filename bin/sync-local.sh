@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WP="${1:?Usage: bin/sync-local.sh /path/to/wordpress}"
-DEST="$WP/wp-content/plugins/gg-admin-brand"
+DEST="$WP/wp-content/plugins/good-wp"
 [ -f "$WP/wp-config.php" ] || { echo "Not a WordPress install: $WP" >&2; exit 1; }
 mkdir -p "$DEST"
 rsync -a --delete --exclude .git --exclude bin --exclude dist --exclude scheme/build.py \

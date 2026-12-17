@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name:       Good WP
- * Plugin URI:        https://github.com/bombadilloo/gg-admin-brand
+ * Plugin URI:        https://github.com/bombadilloo/good-wp
  * Description:       En bedre WordPress-oplevelse: moderne admin-design, et roligt dashboard, et enklere admin for kunder og en pæn login-side.
- * Version:           3.2.1
+ * Version:           3.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Good Going
  * Author URI:        https://goodgoing.dk
- * Update URI:        https://github.com/bombadilloo/gg-admin-brand
- * Text Domain:       gg-admin-brand
+ * Update URI:        https://github.com/bombadilloo/good-wp
+ * Text Domain:       good-wp
  *
  * Files:
  *   assets/fonts.css      Manrope, self-hosted (assets/fonts/).
@@ -21,53 +21,53 @@
  *   includes/updater.php  Signed updates from GitHub releases.
  *
  * Per-site settings: copy includes/config.php's keys you want to change into
- * wp-content/gg-admin-brand-config.php (survives updates).
+ * wp-content/good-wp-config.php (survives updates).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GG_ADMIN_BRAND_FILE', __FILE__ );
-define( 'GG_ADMIN_BRAND_BASENAME', plugin_basename( __FILE__ ) );
-define( 'GG_ADMIN_BRAND_DIR', __DIR__ );
-define( 'GG_ADMIN_BRAND_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
-define( 'GG_ADMIN_BRAND_SCHEME', 'good-going' );
+define( 'GOOD_WP_FILE', __FILE__ );
+define( 'GOOD_WP_BASENAME', plugin_basename( __FILE__ ) );
+define( 'GOOD_WP_DIR', __DIR__ );
+define( 'GOOD_WP_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+define( 'GOOD_WP_SCHEME', 'good-wp' );
 
 // White label (agency vs client, dashboard, hidden menus). Settings: includes/config.php.
-require_once GG_ADMIN_BRAND_DIR . '/includes/white-label.php';
+require_once GOOD_WP_DIR . '/includes/white-label.php';
 
 // Updates from GitHub (signed releases).
-require_once GG_ADMIN_BRAND_DIR . '/includes/updater.php';
+require_once GOOD_WP_DIR . '/includes/updater.php';
 
 /* -------------------------------------------------------------------------
  * Clients can't see, deactivate or delete this plugin. Agency users see it normally.
  * ---------------------------------------------------------------------- */
 add_filter( 'all_plugins', function ( $plugins ) {
-	if ( ! gg_is_agency_user() ) {
-		unset( $plugins[ GG_ADMIN_BRAND_BASENAME ] );
+	if ( ! good_wp_is_agency_user() ) {
+		unset( $plugins[ GOOD_WP_BASENAME ] );
 	}
 	return $plugins;
 } );
 
-add_filter( 'plugin_action_links_' . GG_ADMIN_BRAND_BASENAME, function ( $actions ) {
-	if ( ! gg_is_agency_user() ) {
+add_filter( 'plugin_action_links_' . GOOD_WP_BASENAME, function ( $actions ) {
+	if ( ! good_wp_is_agency_user() ) {
 		unset( $actions['deactivate'], $actions['delete'] );
 	}
 	return $actions;
 } );
 
-/** URL of a file in gg-admin-brand/, versioned by modification time so caches refresh on change. */
-function gg_admin_brand_url( $file ) {
-	$path = GG_ADMIN_BRAND_DIR . '/' . $file;
-	$url  = GG_ADMIN_BRAND_URL . '/' . $file;
+/** URL of a file in good-wp/, versioned by modification time so caches refresh on change. */
+function good_wp_url( $file ) {
+	$path = GOOD_WP_DIR . '/' . $file;
+	$url  = GOOD_WP_URL . '/' . $file;
 	return file_exists( $path ) ? add_query_arg( 'ver', filemtime( $path ), $url ) : $url;
 }
 
 /** Register the shared font + tokens styles. */
-function gg_admin_brand_register_base_styles() {
-	wp_register_style( 'gg-font', gg_admin_brand_url( 'assets/fonts.css' ), array(), null );
-	wp_register_style( 'gg-tokens', gg_admin_brand_url( 'assets/tokens.css' ), array( 'gg-font' ), null );
+function good_wp_register_base_styles() {
+	wp_register_style( 'gwp-font', good_wp_url( 'assets/fonts.css' ), array(), null );
+	wp_register_style( 'gwp-tokens', good_wp_url( 'assets/tokens.css' ), array( 'gwp-font' ), null );
 }
 
 /* -------------------------------------------------------------------------
@@ -75,9 +75,9 @@ function gg_admin_brand_register_base_styles() {
  * ---------------------------------------------------------------------- */
 add_action( 'admin_init', function () {
 	wp_admin_css_color(
-		GG_ADMIN_BRAND_SCHEME,
-		'Good Going',
-		gg_admin_brand_url( 'scheme/colors.css' ),
+		GOOD_WP_SCHEME,
+		'Good WP',
+		good_wp_url( 'scheme/colors.css' ),
 		array( '#241D27', '#352D48', '#552CB7', '#B394FF' ),
 		array(
 			'base'    => '#CEC7DB',
@@ -89,20 +89,20 @@ add_action( 'admin_init', function () {
 
 // The colour picker is hidden in the profile, so the scheme is fixed for everyone.
 add_filter( 'get_user_option_admin_color', function () {
-	return GG_ADMIN_BRAND_SCHEME;
+	return GOOD_WP_SCHEME;
 } );
 
 /* -------------------------------------------------------------------------
  * Styles
  * ---------------------------------------------------------------------- */
 add_action( 'admin_enqueue_scripts', function () {
-	gg_admin_brand_register_base_styles();
-	wp_enqueue_style( 'gg-admin-brand', gg_admin_brand_url( 'assets/admin.css' ), array( 'gg-tokens' ), null );
+	good_wp_register_base_styles();
+	wp_enqueue_style( 'good-wp', good_wp_url( 'assets/admin.css' ), array( 'gwp-tokens' ), null );
 } );
 
 add_action( 'login_enqueue_scripts', function () {
-	gg_admin_brand_register_base_styles();
-	wp_enqueue_style( 'gg-login-brand', gg_admin_brand_url( 'assets/login.css' ), array( 'gg-tokens' ), null );
+	good_wp_register_base_styles();
+	wp_enqueue_style( 'gwp-login-brand', good_wp_url( 'assets/login.css' ), array( 'gwp-tokens' ), null );
 } );
 
 /* -------------------------------------------------------------------------
@@ -119,33 +119,33 @@ add_filter( 'login_headertext', function () {
 // Help line: printed in the footer, then moved right under the login links so it's visible
 // without scrolling. Without JavaScript it simply stays at the bottom.
 add_action( 'login_footer', function () {
-	echo '<p class="gg-login-help" id="gg-login-help">Brug for hjælp? <a href="mailto:hej@goodgoing.dk">Kontakt Good Going</a></p>';
-	echo '<script>(function(){var h=document.getElementById("gg-login-help"),l=document.getElementById("login");if(h&&l){l.appendChild(h);}})();</script>';
+	echo '<p class="gwp-login-help" id="gwp-login-help">Brug for hjælp? <a href="mailto:hej@goodgoing.dk">Kontakt Good Going</a></p>';
+	echo '<script>(function(){var h=document.getElementById("gwp-login-help"),l=document.getElementById("login");if(h&&l){l.appendChild(h);}})();</script>';
 } );
 
 /* -------------------------------------------------------------------------
  * Admin footer ("Website designet af Good Going")
  * ---------------------------------------------------------------------- */
-function gg_admin_brand_footer() {
+function good_wp_footer() {
 	return sprintf(
-		'<span class="gg-footer">Website designet af <a href="%1$s" target="_blank" rel="noopener"><img src="%2$s" alt="" width="24" height="24" />Good Going</a></span>',
+		'<span class="gwp-footer">Website designet af <a href="%1$s" target="_blank" rel="noopener"><img src="%2$s" alt="" width="24" height="24" />Good Going</a></span>',
 		esc_url( 'https://goodgoing.dk/?utm_source=wordpress&utm_medium=website&utm_campaign=footer-admin' ),
-		esc_url( gg_admin_brand_url( 'assets/logo-planet-payoff.png' ) )
+		esc_url( good_wp_url( 'assets/logo-planet-payoff.png' ) )
 	);
 }
-add_filter( 'admin_footer_text', 'gg_admin_brand_footer', 2100 );
+add_filter( 'admin_footer_text', 'good_wp_footer', 2100 );
 
 /* -------------------------------------------------------------------------
  * Dashboard welcome widget
  * ---------------------------------------------------------------------- */
-function gg_admin_brand_welcome_widget() {
+function good_wp_welcome_widget() {
 	?>
-	<div class="gg-welcome">
-		<img class="gg-welcome__logo" src="<?php echo esc_url( gg_admin_brand_url( 'assets/logo-planet-payoff.png' ) ); ?>" alt="" width="64" height="64" />
+	<div class="gwp-welcome">
+		<img class="gwp-welcome__logo" src="<?php echo esc_url( good_wp_url( 'assets/logo-planet-payoff.png' ) ); ?>" alt="" width="64" height="64" />
 		<div>
-			<p class="gg-welcome__title">Velkommen bagom hjemmesiden!</p>
+			<p class="gwp-welcome__title">Velkommen bagom hjemmesiden!</p>
 			<p>Har du spørgsmål eller brug for hjælp, så er du altid velkommen til at kontakte os.</p>
-			<div class="gg-welcome__contact">
+			<div class="gwp-welcome__contact">
 				<a class="button button-primary" href="mailto:hej@goodgoing.dk">Skriv til hej@goodgoing.dk</a>
 				<a class="button" href="tel:+4525127535">Ring 25 12 75 35</a>
 			</div>
@@ -155,12 +155,12 @@ function gg_admin_brand_welcome_widget() {
 }
 
 add_action( 'wp_dashboard_setup', function () {
-	wp_add_dashboard_widget( 'gg_welcome', 'Velkommen', 'gg_admin_brand_welcome_widget' );
+	wp_add_dashboard_widget( 'good_wp_welcome', 'Velkommen', 'good_wp_welcome_widget' );
 
 	// Put it first in the main column.
 	global $wp_meta_boxes;
 	$normal = $wp_meta_boxes['dashboard']['normal']['core'] ?? array();
-	if ( isset( $normal['gg_welcome'] ) ) {
-		$wp_meta_boxes['dashboard']['normal']['core'] = array( 'gg_welcome' => $normal['gg_welcome'] ) + $normal;
+	if ( isset( $normal['good_wp_welcome'] ) ) {
+		$wp_meta_boxes['dashboard']['normal']['core'] = array( 'good_wp_welcome' => $normal['good_wp_welcome'] ) + $normal;
 	}
 }, 2000 );
