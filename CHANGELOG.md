@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1
+
+- Release zip no longer includes a stray Python cache file.
+
 ## 3.3.0
 
 - Renamed everywhere to Good WP: plugin slug and folder `good-wp`, main file `good-wp.php`,

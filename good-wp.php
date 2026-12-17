@@ -3,7 +3,7 @@
  * Plugin Name:       Good WP
  * Plugin URI:        https://github.com/bombadilloo/good-wp
  * Description:       En bedre WordPress-oplevelse: moderne admin-design, et roligt dashboard, et enklere admin for kunder og en pæn login-side.
- * Version:           3.3.0
+ * Version:           3.3.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Good Going
