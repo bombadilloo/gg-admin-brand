@@ -1,0 +1,199 @@
+/* Good Going login page. Uses tokens.css. */
+
+body.login {
+  --wp-admin-theme-color: var(--gg-primary);
+  --wp-admin-theme-color--rgb: 85, 44, 183;
+  --wp-admin-theme-color-darker-10: var(--gg-primary-hover);
+  --wp-admin-theme-color-darker-20: var(--gg-primary-hover);
+
+  background: var(--gg-bg-glow), var(--gg-bg);
+  background-repeat: no-repeat;
+  color: var(--gg-text);
+  font-family: var(--gg-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.login ::selection {
+  background: var(--gg-primary-tint-2);
+  color: var(--gg-ink);
+}
+
+/* Logo */
+.login h1 a {
+  width: 100%;
+  height: 120px;
+  margin-bottom: 16px;
+  background-image: url("logo-planet-payoff.png");
+  background-size: contain;
+}
+
+/* Card */
+.login form {
+  border: 1px solid var(--gg-stroke);
+  border-radius: var(--gg-radius-xl);
+  box-shadow: var(--gg-shadow-lg);
+  padding: 32px;
+  background: var(--gg-surface);
+}
+
+.login label {
+  color: var(--gg-ink);
+  font-weight: 600;
+}
+
+/* Fields */
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+  padding: 8px 12px;
+  border: 1px solid var(--gg-stroke-strong);
+  border-radius: var(--gg-radius-md);
+  background-color: var(--gg-surface);
+  box-shadow: none;
+  color: var(--gg-text);
+  font-size: 16px;
+  transition: border-color var(--gg-fast) var(--gg-ease), box-shadow var(--gg-fast) var(--gg-ease);
+}
+
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+  border-color: var(--gg-primary);
+  box-shadow: var(--gg-field-ring);
+  outline: 2px solid transparent;
+}
+
+.login form input[type="checkbox"] {
+  border-color: var(--gg-stroke-strong);
+  border-radius: var(--gg-radius-sm);
+}
+
+.login form input[type="checkbox"]:focus {
+  border-color: var(--gg-primary);
+  box-shadow: 0 0 0 1px var(--gg-primary);
+}
+
+.login form input[type="checkbox"]:checked::before {
+  /* Core draws the tick as a blue SVG; recolour it. */
+  content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23552CB7%27%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Show-password eye */
+.login .button.wp-hide-pw,
+.login .button.wp-hide-pw .dashicons {
+  color: var(--gg-primary);
+}
+
+.login .button.wp-hide-pw:focus {
+  border-color: var(--gg-primary);
+  box-shadow: 0 0 0 1px var(--gg-primary);
+}
+
+/* Primary button */
+.login .button-primary {
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--gg-primary);
+  border-radius: var(--gg-radius-md);
+  background: var(--gg-primary);
+  box-shadow: var(--gg-shadow-button), 0 8px 20px -8px rgba(85, 44, 183, 0.6);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color var(--gg-fast) var(--gg-ease);
+}
+
+.login .button-primary:hover,
+.login .button-primary:active {
+  border-color: var(--gg-primary-hover);
+  background: var(--gg-primary-hover);
+  color: #fff;
+}
+
+.login .button-primary:focus,
+.login .button:focus {
+  box-shadow: var(--gg-focus-ring);
+  outline: 2px solid transparent;
+}
+
+/* Language switcher: secondary style */
+.login .language-switcher .button {
+  border: 1px solid var(--gg-primary-tint-2);
+  border-radius: var(--gg-radius-md);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-sm);
+  color: var(--gg-primary);
+  font-weight: 600;
+}
+
+.login .language-switcher .button:hover {
+  background: var(--gg-primary-tint);
+  color: var(--gg-primary-hover);
+}
+
+.login .language-switcher select {
+  border-color: var(--gg-stroke-strong);
+  border-radius: var(--gg-radius-md);
+}
+
+.login .language-switcher .dashicons {
+  color: var(--gg-text-muted);
+}
+
+/* Links under the card */
+.login #nav,
+.login #backtoblog {
+  padding: 0;
+  text-align: center;
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login a {
+  color: var(--gg-primary);
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login a:hover {
+  color: var(--gg-primary-hover);
+}
+
+/* Help line (printed by gg-admin-brand.php right under the form) */
+.gg-login-help {
+  margin: 16px 0 0;
+  color: var(--gg-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Error / message boxes */
+.login .notice,
+.login .message,
+.login .success,
+.login #login_error {
+  border: 1px solid var(--gg-info-border);
+  border-radius: var(--gg-radius-lg);
+  background: var(--gg-info-bg);
+  box-shadow: none;
+}
+
+.login #login_error,
+.login .notice-error {
+  border-color: var(--gg-error-border);
+  background: var(--gg-error-bg);
+}
+
+.login .success,
+.login .notice-success {
+  border-color: var(--gg-success-border);
+  background: var(--gg-success-bg);
+}
+
+/* Hide the privacy policy link */
+.privacy-policy-page-link {
+  display: none;
+}

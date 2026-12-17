@@ -1,0 +1,935 @@
+/*
+ * Good Going admin styling.
+ * Colours for the sidebar, admin bar, links, checkboxes and the block editor come from
+ * the admin colour scheme (scheme/colors.css). This file adds type, depth, shape and
+ * component styling on top. Uses tokens.css + fonts.css.
+ *
+ * Direction: a warm lavender canvas, content raised on white cards with soft tinted
+ * shadows, rounded floating menu items, tinted status surfaces. Familiar WordPress
+ * layout and controls are kept - only their finish changes.
+ *
+ * Rule of thumb: no bare element selectors (button, a, svg, table...) - always scope,
+ * so plugin and editor UIs aren't restyled by accident.
+ */
+
+:root {
+  --e-context-primary-color: var(--gg-primary); /* Elementor admin notices */
+}
+
+/* ------------------------------------------------------------------ Base */
+body.wp-admin,
+.wp-admin .wp-core-ui {
+  font-family: var(--gg-font);
+  color: var(--gg-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.wp-admin #wpwrap {
+  background: var(--gg-bg-glow), var(--gg-bg);
+  background-repeat: no-repeat;
+}
+
+body.wp-admin ::selection {
+  background: var(--gg-primary-tint-2);
+  color: var(--gg-ink);
+}
+
+body.wp-admin {
+  accent-color: var(--gg-primary);
+  caret-color: var(--gg-primary);
+  scrollbar-color: var(--gg-stroke-strong) transparent;
+}
+
+/* Headings */
+.wp-admin #wpbody-content .wrap h1,
+.wp-admin #wpbody-content .wrap > h2 {
+  font-family: var(--gg-font);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--gg-ink);
+}
+
+.wp-admin #wpbody-content .wrap h1 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.wp-admin #wpbody-content .wrap h1.wp-heading-inline {
+  margin-right: 10px;
+}
+
+.wp-admin #wpbody-content h2,
+.wp-admin #wpbody-content h3 {
+  color: var(--gg-ink);
+  font-weight: 700;
+}
+
+.wp-admin #wpbody-content .wrap a:not(.button):not(.page-title-action) {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.wp-admin .description,
+.wp-admin p.description {
+  color: var(--gg-text-muted);
+}
+
+/* Hidden by design: the scheme is fixed to Good Going for every user. */
+.user-admin-color-wrap {
+  display: none;
+}
+
+/* ------------------------------------------------------------- Admin bar */
+#wpadminbar {
+  font-family: var(--gg-font);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+#wpadminbar .menupop .ab-sub-wrapper {
+  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
+  box-shadow: var(--gg-shadow-lg);
+}
+
+/* --------------------------------------------------------------- Sidebar */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background: var(--gg-ink);
+}
+
+#adminmenu {
+  margin-top: 10px;
+}
+
+#adminmenu .wp-menu-name,
+#adminmenu .wp-submenu a {
+  font-family: var(--gg-font);
+}
+
+/* No notch arrows: the rounded highlight already marks the current item. */
+ul#adminmenu a.wp-has-current-submenu::after,
+ul#adminmenu > li.current > a.current::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within::after {
+  display: none;
+}
+
+#adminmenu div.separator {
+  height: 1px;
+  margin: 8px 16px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#adminmenu li.menu-top > a.menu-top {
+  transition: background-color var(--gg-fast) var(--gg-ease), color var(--gg-fast) var(--gg-ease);
+}
+
+/* Hover keeps the dark panel and lights the item softly. */
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  background-color: transparent;
+}
+
+#adminmenu li.menu-top:hover > a.menu-top,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  background-color: var(--gg-ink-hover);
+  color: #fff;
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image::before,
+#adminmenu li.opensub div.wp-menu-image::before,
+#adminmenu li > a.menu-top:focus div.wp-menu-image::before {
+  color: var(--gg-primary-light);
+}
+
+/* Current item: filled brand pill with a little depth. */
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.current a.menu-top {
+  background: var(--gg-primary);
+  box-shadow: 0 4px 14px -4px rgba(85, 44, 183, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu div.wp-menu-image::before,
+#adminmenu li.current a.menu-top div.wp-menu-image::before {
+  color: #fff;
+}
+
+/* The open submenu continues the dark panel instead of a separate box. */
+#adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu {
+  background: transparent;
+}
+
+#adminmenu .wp-submenu a {
+  border-radius: var(--gg-radius-sm);
+  color: #CEC7DB;
+  transition: color var(--gg-fast) var(--gg-ease), background-color var(--gg-fast) var(--gg-ease);
+}
+
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus {
+  background: var(--gg-ink-hover);
+  color: #fff;
+}
+
+#adminmenu .wp-submenu li.current a,
+#adminmenu .wp-submenu li.current a:hover {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Fly-out submenus (hovering a closed section) float as a dark card. */
+#adminmenu .wp-not-current-submenu .wp-submenu {
+  background: var(--gg-ink-2);
+  border-radius: var(--gg-radius-md);
+  box-shadow: var(--gg-shadow-lg);
+  padding: 6px;
+}
+
+/* Count bubbles */
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+  background: var(--gg-primary-light);
+  color: var(--gg-ink);
+  font-weight: 700;
+}
+
+#adminmenu li.current a .awaiting-mod,
+#adminmenu li a.wp-has-current-submenu .update-plugins,
+#adminmenu li.current a .update-plugins {
+  background: #fff;
+  color: var(--gg-primary);
+}
+
+/* Rounded, floating items on the full-width menu only (folded menu stays core). */
+@media screen and (min-width: 961px) {
+  body:not(.folded) #adminmenu li.menu-top > a.menu-top {
+    margin: 1px 8px;
+    border-radius: var(--gg-radius-md);
+  }
+
+  body:not(.folded) #adminmenu .wp-menu-name {
+    padding-left: 35px;
+  }
+
+  body:not(.folded) #adminmenu div.wp-menu-image {
+    width: 32px;
+  }
+
+  body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu {
+    padding: 4px 8px 8px;
+  }
+
+  body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu a {
+    padding-left: 43px;
+  }
+
+  body:not(.folded) #collapse-button {
+    margin: 4px 8px;
+    border-radius: var(--gg-radius-md);
+    width: calc(100% - 16px);
+  }
+}
+
+/* --------------------------------------------------------------- Buttons */
+.wp-core-ui .button,
+.wp-core-ui .button-secondary,
+.wrap .page-title-action {
+  border: 1px solid var(--gg-primary-tint-2);
+  border-radius: var(--gg-radius-md);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-sm);
+  color: var(--gg-primary);
+  font-family: var(--gg-font);
+  font-weight: 600;
+  transition: background-color var(--gg-fast) var(--gg-ease), border-color var(--gg-fast) var(--gg-ease),
+              color var(--gg-fast) var(--gg-ease), box-shadow var(--gg-fast) var(--gg-ease);
+}
+
+.wp-core-ui .button:hover,
+.wp-core-ui .button-secondary:hover,
+.wrap .page-title-action:hover {
+  border-color: var(--gg-primary-light);
+  background: var(--gg-primary-tint);
+  color: var(--gg-primary-hover);
+}
+
+.wp-core-ui .button:active,
+.wp-core-ui .button-secondary:active {
+  background: var(--gg-primary-tint-2);
+  box-shadow: none;
+}
+
+/* "Add new" next to page titles: the one primary-looking secondary. */
+.wrap .page-title-action {
+  padding: 4px 14px;
+  top: -3px;
+}
+
+/* Primary: filled brand, soft depth, darker on hover. */
+.wp-core-ui .button-primary {
+  border-color: var(--gg-primary);
+  background: var(--gg-primary);
+  box-shadow: var(--gg-shadow-button);
+  color: #fff;
+  font-weight: 700;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+  border-color: var(--gg-primary-hover);
+  background: var(--gg-primary-hover);
+  color: #fff;
+}
+
+.wp-core-ui .button-primary:active {
+  background: #3A1C82;
+  box-shadow: none;
+}
+
+.wp-core-ui .button:focus,
+.wp-core-ui .button-primary:focus,
+.wrap .page-title-action:focus {
+  box-shadow: var(--gg-focus-ring);
+  outline: 2px solid transparent;
+}
+
+.wp-core-ui .button:disabled,
+.wp-core-ui .button[disabled],
+.wp-core-ui .button.disabled,
+.wp-core-ui .button-primary:disabled,
+.wp-core-ui .button-primary[disabled],
+.wp-core-ui .button-primary.disabled {
+  border-color: var(--gg-stroke) !important;
+  background: var(--gg-surface-2) !important;
+  box-shadow: none !important;
+  color: #A69FB6 !important;
+}
+
+.wp-core-ui .button-link {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gg-primary);
+}
+
+/* Elementor admin notice buttons: readable labels, no underline. */
+.e-notice .e-button {
+  border-radius: var(--gg-radius-md);
+  text-decoration: none;
+}
+
+.e-notice .e-button:not(.e-button--outline),
+.e-notice .e-button:not(.e-button--outline):hover {
+  color: #fff;
+}
+
+/* Block editor primary buttons (colour comes from the scheme). */
+.components-button.is-primary {
+  border-radius: var(--gg-radius-md);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- Inputs */
+/* Shape and colour only: core sizes are kept so compact UIs (Quick Edit,
+ * Customizer, plugin panels) aren't blown up. */
+.wp-core-ui input[type="text"],
+.wp-core-ui input[type="search"],
+.wp-core-ui input[type="email"],
+.wp-core-ui input[type="url"],
+.wp-core-ui input[type="tel"],
+.wp-core-ui input[type="password"],
+.wp-core-ui input[type="number"],
+.wp-core-ui input[type="date"],
+.wp-core-ui input[type="datetime-local"],
+.wp-core-ui input[type="time"],
+.wp-core-ui select,
+.wp-core-ui textarea {
+  border-color: var(--gg-stroke-strong);
+  border-radius: var(--gg-radius-md);
+  background-color: var(--gg-surface);
+  box-shadow: none;
+  color: var(--gg-text);
+  font-family: var(--gg-font);
+  transition: border-color var(--gg-fast) var(--gg-ease), box-shadow var(--gg-fast) var(--gg-ease);
+}
+
+.wp-core-ui input[type="text"]:hover,
+.wp-core-ui input[type="search"]:hover,
+.wp-core-ui input[type="email"]:hover,
+.wp-core-ui input[type="url"]:hover,
+.wp-core-ui input[type="password"]:hover,
+.wp-core-ui select:hover,
+.wp-core-ui textarea:hover {
+  border-color: var(--gg-primary-light);
+}
+
+.wp-core-ui input[type="text"]:focus,
+.wp-core-ui input[type="search"]:focus,
+.wp-core-ui input[type="email"]:focus,
+.wp-core-ui input[type="url"]:focus,
+.wp-core-ui input[type="tel"]:focus,
+.wp-core-ui input[type="password"]:focus,
+.wp-core-ui input[type="number"]:focus,
+.wp-core-ui input[type="date"]:focus,
+.wp-core-ui input[type="datetime-local"]:focus,
+.wp-core-ui input[type="time"]:focus,
+.wp-core-ui select:focus,
+.wp-core-ui textarea:focus {
+  border-color: var(--gg-primary);
+  box-shadow: var(--gg-field-ring);
+  outline: 2px solid transparent;
+}
+
+.wp-core-ui select:hover {
+  color: var(--gg-text);
+}
+
+.wp-core-ui input::placeholder,
+.wp-core-ui textarea::placeholder {
+  color: #8E86A3;
+}
+
+.wp-core-ui input[type="checkbox"],
+.wp-core-ui input[type="radio"] {
+  border-color: var(--gg-stroke-strong);
+  box-shadow: none;
+}
+
+.wp-core-ui input[type="checkbox"] {
+  border-radius: var(--gg-radius-sm);
+}
+
+.wp-core-ui input[type="checkbox"]:checked,
+.wp-core-ui input[type="radio"]:checked {
+  border-color: var(--gg-primary);
+}
+
+.wp-core-ui input[type="checkbox"]:focus,
+.wp-core-ui input[type="radio"]:focus {
+  border-color: var(--gg-primary);
+  box-shadow: var(--gg-field-ring);
+}
+
+.acf-field input[type="text"],
+.acf-field input[type="url"],
+.acf-field input[type="email"],
+.acf-field input[type="number"],
+.acf-field textarea,
+.acf-field select {
+  border-color: var(--gg-stroke-strong);
+  border-radius: var(--gg-radius-md);
+}
+
+/* ------------------------------------------------------------- Cards */
+.wp-admin .postbox,
+.wp-admin .card,
+.wp-admin .stuffbox {
+  border: 1px solid var(--gg-stroke);
+  border-radius: var(--gg-radius-lg);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-md);
+}
+
+.wp-admin .postbox .postbox-header {
+  border-bottom: 1px solid var(--gg-stroke);
+}
+
+.wp-admin .postbox .postbox-header .hndle,
+.wp-admin .postbox h2.hndle {
+  padding-left: 18px;
+  color: var(--gg-ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.wp-admin .postbox .inside {
+  padding: 4px 18px 16px;
+}
+
+.wp-admin .postbox .handle-order-higher,
+.wp-admin .postbox .handle-order-lower,
+.wp-admin .postbox .handlediv {
+  color: var(--gg-text-muted);
+  box-shadow: none;
+}
+
+/* Empty drop zones on the dashboard: hidden (only Good Going widgets are shown). */
+body.index-php #dashboard-widgets .postbox-container .empty-container {
+  border: 0;
+  visibility: hidden;
+}
+
+/* "Nyt fra Good Going" widget (gg_wl_news_widget in includes/white-label.php) */
+#gg_news .postbox-header .hndle {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.gg-news__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.gg-news__intro,
+.gg-news__empty {
+  margin: 8px 0 4px;
+  color: var(--gg-text-muted);
+}
+
+.gg-news__list {
+  margin: 0;
+}
+
+.gg-news__item {
+  margin: 0;
+  padding: 14px 0;
+}
+
+.gg-news__item + .gg-news__item {
+  border-top: 1px solid var(--gg-stroke);
+}
+
+.gg-news__item:last-child {
+  padding-bottom: 4px;
+}
+
+.wp-admin #gg_news .gg-news__title {
+  display: block;
+  color: var(--gg-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.wp-admin #gg_news .gg-news__title:hover,
+.wp-admin #gg_news .gg-news__title:focus {
+  color: var(--gg-primary);
+  text-decoration: underline;
+}
+
+.gg-news__date {
+  display: block;
+  margin-top: 2px;
+  color: var(--gg-text-muted);
+  font-size: 12px;
+}
+
+.gg-news__excerpt {
+  margin: 6px 0 0;
+  color: var(--gg-text);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------- Notices */
+/* Tinted surface + full border; no coloured bar down one side. */
+.wp-admin .notice,
+.wp-admin div.error,
+.wp-admin div.updated {
+  border: 1px solid var(--gg-info-border);
+  border-radius: var(--gg-radius-lg);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-sm);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.wp-admin .notice-success,
+.wp-admin div.updated {
+  border-color: var(--gg-success-border);
+  background: var(--gg-success-bg);
+}
+
+.wp-admin .notice-warning {
+  border-color: var(--gg-warning-border);
+  background: var(--gg-warning-bg);
+}
+
+.wp-admin .notice-error,
+.wp-admin div.error {
+  border-color: var(--gg-error-border);
+  background: var(--gg-error-bg);
+}
+
+.wp-admin .notice-info {
+  border-color: var(--gg-info-border);
+  background: var(--gg-info-bg);
+}
+
+.wp-admin .notice.is-dismissible {
+  padding-right: 40px;
+}
+
+.wp-admin .notice-dismiss::before {
+  color: var(--gg-text-muted);
+}
+
+/* ---------------------------------------------------------------- Tables */
+.wp-admin table.widefat {
+  border: 1px solid var(--gg-stroke);
+  border-radius: var(--gg-radius-lg);
+  box-shadow: var(--gg-shadow-md);
+  overflow: hidden;
+}
+
+.wp-admin table.widefat thead th,
+.wp-admin table.widefat thead td,
+.wp-admin table.widefat tfoot th,
+.wp-admin table.widefat tfoot td {
+  border-color: var(--gg-stroke);
+  background: var(--gg-surface-2);
+  color: var(--gg-text-muted);
+  font-weight: 600;
+}
+
+.wp-admin table.widefat thead th a,
+.wp-admin table.widefat tfoot th a {
+  color: var(--gg-text-muted);
+}
+
+.wp-admin table.widefat td,
+.wp-admin table.widefat th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm rows: hairlines instead of zebra stripes, tint on hover. */
+.wp-admin .striped > tbody > :nth-child(odd),
+.wp-admin ul.striped > :nth-child(odd),
+.wp-admin .alternate {
+  background: var(--gg-surface);
+}
+
+.wp-admin table.widefat > tbody > tr > * {
+  border-top: 1px solid var(--gg-stroke);
+}
+
+.wp-admin table.widefat > tbody > tr:first-child > * {
+  border-top: 0;
+}
+
+.wp-admin table.widefat > tbody > tr:hover > * {
+  background: #FCFAFF;
+}
+
+.wp-admin .wp-list-table .row-title {
+  color: var(--gg-ink);
+  font-weight: 700;
+}
+
+.wp-admin .wp-list-table .row-title:hover {
+  color: var(--gg-primary);
+}
+
+table.fixed {
+  margin-top: 16px;
+}
+
+/* Filter links above list tables (Alle | Udgivne ...) */
+.wp-admin .subsubsub a {
+  color: var(--gg-text-muted);
+}
+
+.wp-admin .subsubsub a.current {
+  color: var(--gg-ink);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------- Screen options tab */
+#screen-meta-links .show-settings {
+  border-color: var(--gg-stroke);
+  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-sm);
+  color: var(--gg-text-muted);
+}
+
+#screen-meta {
+  border-color: var(--gg-stroke);
+  border-radius: 0 0 var(--gg-radius-lg) var(--gg-radius-lg);
+  box-shadow: var(--gg-shadow-md);
+}
+
+/* ----------------------------------------------------------------- Media */
+.wp-core-ui .attachment-preview {
+  box-shadow: none;
+}
+
+.wp-core-ui .attachment-preview,
+.wp-core-ui .attachment .thumbnail {
+  border-radius: var(--gg-radius-md);
+  background: var(--gg-primary-tint);
+}
+
+.wp-core-ui .attachment.details .attachment-preview,
+.wp-core-ui .attachment:focus .attachment-preview {
+  box-shadow: inset 0 0 0 3px var(--gg-surface), inset 0 0 0 6px var(--gg-primary);
+}
+
+.media-frame-content,
+.media-modal-content {
+  font-family: var(--gg-font);
+}
+
+.media-modal-content {
+  border-radius: var(--gg-radius-lg);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------- Menus, themes, panels */
+.theme-browser .theme {
+  border: 1px solid var(--gg-stroke);
+  border-radius: var(--gg-radius-lg);
+  box-shadow: var(--gg-shadow-md);
+  overflow: hidden;
+}
+
+.theme-browser .theme .theme-actions,
+.theme-browser .theme.active .theme-actions {
+  padding: 4px;
+  background: none;
+}
+
+.accordion-container,
+.menu-edit,
+.manage-menus,
+.menu-item-bar .menu-item-handle {
+  border-color: var(--gg-stroke);
+  border-radius: var(--gg-radius-md);
+}
+
+#nav-menu-header {
+  border-radius: var(--gg-radius-md) var(--gg-radius-md) 0 0;
+}
+
+#nav-menu-footer {
+  border-radius: 0 0 var(--gg-radius-md) var(--gg-radius-md);
+}
+
+/* ---------------------------------------------------------------- Footer */
+/* Markup comes from gg_admin_brand_footer() in gg-admin-brand.php. */
+#wpfooter {
+  color: var(--gg-text-muted);
+}
+
+.gg-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gg-text-muted);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.gg-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gg-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gg-footer a:hover,
+.gg-footer a:focus {
+  color: var(--gg-primary);
+}
+
+.gg-footer img {
+  width: 24px;
+  height: 24px;
+}
+
+/* -------------------------------------------------------- Welcome widget */
+/* Markup comes from gg_admin_brand_welcome_widget() in gg-admin-brand.php. */
+#gg_welcome {
+  border-color: var(--gg-primary-tint-2);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(179, 148, 255, 0.28), transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #FAF7FF 100%);
+}
+
+.gg-welcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.gg-welcome__logo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.gg-welcome__title {
+  margin: 0 0 6px;
+  color: var(--gg-ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.gg-welcome p {
+  margin: 0 0 8px;
+  color: var(--gg-text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.gg-welcome__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------- Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body.wp-admin *,
+  body.wp-admin *::before,
+  body.wp-admin *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Elementor's notices bring their own thick left bar - match the other notices. */
+.wp-admin .notice.e-notice {
+  border: 1px solid var(--gg-stroke);
+  padding-left: 0;
+  overflow: hidden;
+}
+
+.wp-admin .notice.e-notice .e-notice__aside {
+  background: var(--gg-primary-tint);
+}
+
+/* ------------------------------------------------------ Settings sections */
+/* Each settings table becomes a card, matching the dashboard and list tables. */
+.wp-admin #wpbody-content .wrap .form-table {
+  border: 1px solid var(--gg-stroke);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--gg-radius-lg);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-md);
+  margin-bottom: 8px;
+}
+
+.wp-admin #wpbody-content .wrap .form-table > tbody > tr > th {
+  padding-left: 22px;
+  color: var(--gg-ink);
+  font-weight: 700;
+}
+
+.wp-admin #wpbody-content .wrap .form-table > tbody > tr > td:last-child {
+  padding-right: 22px;
+}
+
+.wp-admin #wpbody-content .wrap .form-table > tbody > tr + tr > * {
+  border-top: 1px solid var(--gg-stroke);
+}
+
+.wp-admin #wpbody-content .wrap h2 + .form-table,
+.wp-admin #wpbody-content .wrap h2 + p + .form-table {
+  margin-top: 12px;
+}
+
+/* Filter bars (media library, themes, plugins) */
+.wp-admin .wp-filter {
+  border: 1px solid var(--gg-stroke);
+  border-radius: var(--gg-radius-lg);
+  background: var(--gg-surface);
+  box-shadow: var(--gg-shadow-md);
+}
+
+/* ------------------------------------------------ Sidebar: width, weight, icons */
+/* Menu labels at medium weight. */
+#adminmenu .wp-menu-name {
+  font-weight: 500;
+}
+
+/* Icons 2px smaller (20px -> 18px), still centred in their slot. */
+#adminmenu div.wp-menu-image::before {
+  width: 18px;
+  height: 18px;
+  padding: 8px 0;
+  font-size: 18px;
+}
+
+#adminmenu div.wp-menu-image.svg-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+#adminmenu div.wp-menu-image.svg {
+  background-size: 18px auto;
+}
+
+#adminmenu div.wp-menu-image img {
+  max-width: 18px;
+  max-height: 18px;
+  padding-top: 8px;
+}
+
+/* No left-edge bar on hover/focus; the tinted item background marks it instead.
+ * Keyboard focus gets a visible outline so it isn't lost. */
+#adminmenu a:hover,
+#adminmenu a:focus-visible,
+#adminmenu li.menu-top > a:focus-visible,
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus-visible,
+.folded #adminmenu .wp-submenu-head:hover,
+#collapse-button:hover,
+#collapse-button:focus {
+  box-shadow: none;
+}
+
+#adminmenu a:focus-visible,
+#collapse-button:focus-visible {
+  outline: 2px solid var(--gg-primary-light);
+  outline-offset: -2px;
+}
+
+/* Keep the current item's glow (the rule above would otherwise clear it on hover). */
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:hover,
+#adminmenu li.current a.menu-top:hover {
+  box-shadow: 0 4px 14px -4px rgba(85, 44, 183, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 48px wider sidebar (160px -> 208px) when the menu is fully open.
+ * The folded / auto-folded menu keeps WordPress's own sizes. */
+@media screen and (min-width: 961px) {
+  body:not(.folded) #adminmenuback,
+  body:not(.folded) #adminmenuwrap,
+  body:not(.folded) #adminmenu,
+  body:not(.folded) #adminmenu .wp-submenu {
+    width: 208px;
+  }
+
+  body:not(.folded) #adminmenu .wp-submenu {
+    box-sizing: border-box; /* padding stays inside the 208px */
+  }
+
+  body:not(.folded) #adminmenu .wp-not-current-submenu .wp-submenu {
+    left: 208px;
+  }
+
+  body:not(.folded) #wpcontent,
+  body:not(.folded) #wpfooter {
+    margin-left: 208px;
+  }
+
+  /* Block editor / widget editor frame sits next to the menu. */
+  body:not(.folded):not(.is-fullscreen-mode) .interface-interface-skeleton {
+    left: 208px;
+  }
+}

@@ -1,0 +1,25 @@
+# Changelog
+
+## 3.2.0
+
+- Public repository: updates work out of the box, no token or wp-config.php changes needed.
+  Releases are still signed, so only Good Going can publish updates.
+
+## 3.1.1
+
+- Renamed to Good Plugin.
+
+## 3.1.0
+
+- Standalone plugin (was a must-use plugin), hidden from clients' Plugins screen.
+- Updates from the private GitHub repository, with signed release packages.
+- Per-site settings in `wp-content/gg-admin-brand-config.php`, kept across updates.
+
+## 3.0.0
+
+- White label built in: agency vs client users, dashboard, hidden menus and admin bar items.
+  Replaces the White Label CMS plugin.
+
+## 2.x
+
+- Modern admin design: lavender canvas, cards, rounded sidebar, Manrope, Good Going colour scheme.

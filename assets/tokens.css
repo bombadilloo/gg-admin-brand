@@ -1,0 +1,60 @@
+/*
+ * Good Going admin + login design tokens.
+ * The single source for colours, depth, radius and type used by admin.css and login.css.
+ * Colours here must match scheme/build.py (the generated admin colour scheme).
+ */
+:root {
+  /* Brand */
+  --gg-primary: #552CB7;
+  --gg-primary-hover: #46229C;
+  --gg-primary-light: #B394FF;
+  --gg-primary-tint: #F1ECFC;     /* hover / selected surfaces */
+  --gg-primary-tint-2: #E4DAF8;   /* stronger tint, soft borders on brand surfaces */
+
+  /* Dark surfaces (sidebar, admin bar) */
+  --gg-ink: #241D27;
+  --gg-ink-2: #352D48;
+  --gg-ink-hover: rgba(179, 148, 255, 0.12);
+
+  /* Canvas + surfaces: lavender-tinted, never flat grey */
+  --gg-bg: #F5F2FA;
+  --gg-bg-glow: radial-gradient(1100px 420px at 12% -8%, rgba(179, 148, 255, 0.22), transparent 62%),
+                radial-gradient(900px 380px at 100% 0%, rgba(85, 44, 183, 0.07), transparent 60%);
+  --gg-surface: #FFFFFF;
+  --gg-surface-2: #FBF9FE;        /* table headers, card footers */
+  --gg-stroke: #E5DFF0;           /* hairlines on white */
+  --gg-stroke-strong: #CFC6E2;    /* field borders */
+
+  /* Text (tinted toward the ink, not neutral grey) */
+  --gg-text: #2E2738;
+  --gg-text-muted: #6B6380;
+
+  /* Status (tinted surfaces + full borders, no side bars) */
+  --gg-success: #1E7A4C;  --gg-success-bg: #EEF8F2;  --gg-success-border: #BFE3CD;
+  --gg-warning: #8A5A00;  --gg-warning-bg: #FFF7E6;  --gg-warning-border: #F1D9A2;
+  --gg-error:   #B3261E;  --gg-error-bg:   #FDF1F0;  --gg-error-border:   #F2C4C0;
+  --gg-info:    var(--gg-primary); --gg-info-bg: var(--gg-primary-tint); --gg-info-border: var(--gg-primary-tint-2);
+
+  /* Depth: offset + soft blur, tinted with the ink */
+  --gg-shadow-sm: 0 1px 2px rgba(36, 29, 39, 0.06);
+  --gg-shadow-md: 0 1px 2px rgba(36, 29, 39, 0.05), 0 6px 20px -6px rgba(54, 30, 110, 0.14);
+  --gg-shadow-lg: 0 2px 4px rgba(36, 29, 39, 0.05), 0 18px 40px -12px rgba(54, 30, 110, 0.22);
+  --gg-shadow-button: 0 1px 2px rgba(54, 30, 110, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* Shape */
+  --gg-radius-sm: 6px;   /* checkboxes, chips, menu sub-items */
+  --gg-radius-md: 10px;  /* buttons, inputs, menu items */
+  --gg-radius-lg: 14px;  /* cards, notices, tables */
+  --gg-radius-xl: 20px;  /* login card */
+
+  /* Type */
+  --gg-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Focus ring (same everywhere) */
+  --gg-focus-ring: 0 0 0 2px var(--gg-surface), 0 0 0 4px var(--gg-primary);
+  --gg-field-ring: 0 0 0 3px rgba(85, 44, 183, 0.18);
+
+  /* Motion */
+  --gg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gg-fast: 160ms;
+}
