@@ -1,18 +1,49 @@
-# Good Plugin
+# Good WP
 
-WordPress plugin that brands and white-labels wp-admin and the login page for Good Going's
-client sites: colour scheme, Manrope typography, dashboard ("Velkommen" + "Nyt fra Good Going"),
-footer, and a simplified admin for clients. Replaces the White Label CMS plugin.
+A better WordPress experience. Good WP turns the dated, grey wp-admin into a calm, modern
+workspace, and gives the people who run a website an admin that only shows what they need.
+It's a regular plugin: install it, and the whole admin and login page change with it.
 
-- **Agency users** (administrators with a `@goodgoing.dk` email) get the full admin.
-- **Everyone else** gets the client view: selected menus and admin bar items hidden, and this
-  plugin is hidden from their Plugins screen so it can't be deactivated.
+## What it does
+
+**A modern admin**
+- A warm, light canvas with content on white cards and soft depth, instead of flat grey boxes.
+- A wider, cleaner sidebar with rounded items and clear highlighting of where you are.
+- Calmer list tables, settings laid out as cards, readable notices with a tinted background.
+- Consistent buttons, fields and focus states across WordPress screens, with matching colours
+  in the block editor.
+- [Manrope](https://fonts.google.com/specimen/Manrope) throughout, served from the site itself
+  (no external font requests).
+- A complete admin colour scheme, so nothing falls back to WordPress blue.
+
+**A focused admin for site owners**
+- Two kinds of users: *agency* users get the full admin; everyone else gets a simplified one.
+  Agency users are administrators whose email is on a configured domain.
+- For site owners, menus and admin bar items they don't need are hidden (comments, users,
+  tools, developer plugins...), and Good WP itself is hidden so it can't be switched off by accident.
+- A clean dashboard: a welcome box with contact details and a short news feed, instead of
+  WordPress and plugin widgets.
+
+**A proper login page and footer**
+- Login page in the same design, with a logo and a "need help?" contact line.
+- Footer credit instead of the WordPress version.
+
+**Safe updates**
+- Updates arrive through the normal WordPress updates screen, straight from this repository's
+  releases. Every release is signed, and sites refuse anything that isn't.
+
+Good WP ships configured for [Good Going](https://goodgoing.dk)'s client sites: its logo,
+contact details, news feed and colours are the defaults. The white-label settings (agency
+email domain, hidden menus, dashboard title, news feed) can be changed per site, see
+[Per-site settings](#per-site-settings).
+
+It replaces the White Label CMS plugin.
 
 ## Install on a site
 
 1. Download `gg-admin-brand.zip` from the [latest release](https://github.com/bombadilloo/gg-admin-brand/releases/latest).
 2. Plugins → Add New → Upload Plugin → activate.
-3. If the site used White Label CMS, deactivate/remove it (otherwise there are two news widgets).
+3. If the site uses White Label CMS, deactivate/remove it (otherwise there are two news widgets).
 
 That's it: updates arrive through the normal WordPress updates, nothing to configure.
 

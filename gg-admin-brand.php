@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Good Plugin
+ * Plugin Name:       Good WP
  * Plugin URI:        https://github.com/bombadilloo/gg-admin-brand
- * Description:       Good Going-branding og white label af wp-admin og login-siden: farver, typografi, dashboard og skjulte menuer for kunder.
- * Version:           3.2.0
+ * Description:       En bedre WordPress-oplevelse: moderne admin-design, et roligt dashboard, et enklere admin for kunder og en pæn login-side.
+ * Version:           3.2.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Good Going

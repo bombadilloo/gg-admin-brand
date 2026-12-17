@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.1
+
+- Renamed to Good WP, with a description that reflects what it does: a better WordPress admin experience.
+
 ## 3.2.0
 
 - Public repository: updates work out of the box, no token or wp-config.php changes needed.

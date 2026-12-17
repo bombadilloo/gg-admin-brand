@@ -34,7 +34,7 @@ function gg_ab_github_headers() {
 	$headers = array(
 		'Accept'               => 'application/vnd.github+json',
 		'X-GitHub-Api-Version' => '2022-11-28',
-		'User-Agent'           => 'good-plugin-updater',
+		'User-Agent'           => 'good-wp-updater',
 	);
 	if ( '' !== gg_ab_github_token() ) {
 		$headers['Authorization'] = 'Bearer ' . gg_ab_github_token();
@@ -140,14 +140,14 @@ add_filter( 'plugins_api', function ( $result, $action, $args ) {
  * @return string|WP_Error Temp file path.
  */
 function gg_ab_download_asset( $url ) {
-	$tmp = wp_tempnam( 'good-plugin' );
+	$tmp = wp_tempnam( 'good-wp' );
 	$res = wp_safe_remote_get(
 		$url,
-		array( 'timeout' => 60, 'redirection' => 5, 'stream' => true, 'filename' => $tmp, 'headers' => array( 'User-Agent' => 'good-plugin-updater' ) )
+		array( 'timeout' => 60, 'redirection' => 5, 'stream' => true, 'filename' => $tmp, 'headers' => array( 'User-Agent' => 'good-wp-updater' ) )
 	);
 	if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
 		wp_delete_file( $tmp );
-		return new WP_Error( 'gg_download_failed', 'Good Plugin: opdateringen kunne ikke hentes fra GitHub.' );
+		return new WP_Error( 'gg_download_failed', 'Good WP: opdateringen kunne ikke hentes fra GitHub.' );
 	}
 	return $tmp;
 }
@@ -186,7 +186,7 @@ add_filter( 'upgrader_pre_download', function ( $reply, $package ) {
 	wp_delete_file( $sig );
 	if ( ! $valid ) {
 		wp_delete_file( $zip );
-		return new WP_Error( 'gg_bad_signature', 'Good Plugin: opdateringen er ikke signeret af Good Going og blev afvist.' );
+		return new WP_Error( 'gg_bad_signature', 'Good WP: opdateringen er ikke signeret af Good Going og blev afvist.' );
 	}
 	return $zip;
 }, 10, 2 );
