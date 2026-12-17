@@ -20,7 +20,11 @@ It's a regular plugin: install it, and the whole admin and login page change wit
 - Two kinds of users: *agency* users get the full admin; everyone else gets a simplified one.
   Agency users are administrators whose email is on a configured domain.
 - For site owners, menus and admin bar items they don't need are hidden (comments, users,
-  tools, developer plugins...), and Good WP itself is hidden so it can't be switched off by accident.
+  tools, developer plugins...).
+- Essential plugins are protected: Good WP itself and the plugins listed in
+  `client_hidden_plugins` (by default MainWP Child and Safe SVG) are hidden from site owners'
+  Plugins screen and can't be deactivated or deleted by them. They stay normal plugins, so they
+  keep receiving updates. (Don't put plugins in `mu-plugins` for this: WordPress never updates those.)
 - A clean dashboard: a welcome box with contact details and a short news feed, instead of
   WordPress and plugin widgets.
 

@@ -57,4 +57,13 @@ return array(
 		'rank-math',
 		'wp-mail-smtp-menu',
 	),
+
+	/*
+	 * Plugins clients can't see, deactivate or delete (plugin files, folder/file.php).
+	 * Good WP always protects itself. These stay normal plugins, so they keep getting updates.
+	 */
+	'client_hidden_plugins' => array(
+		'mainwp-child/mainwp-child.php',
+		'safe-svg/safe-svg.php',
+	),
 );

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0
+
+- Protected plugins: new `client_hidden_plugins` setting (default: MainWP Child, Safe SVG).
+  Clients can't see, deactivate or delete them; a deactivation by a client is undone.
+  Replaces keeping those plugins in `mu-plugins`, where they never got updates.
+
 ## 3.3.1
 
 - Release zip no longer includes a stray Python cache file.

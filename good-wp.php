@@ -3,7 +3,7 @@
  * Plugin Name:       Good WP
  * Plugin URI:        https://github.com/bombadilloo/good-wp
  * Description:       En bedre WordPress-oplevelse: moderne admin-design, et roligt dashboard, et enklere admin for kunder og en pæn login-side.
- * Version:           3.3.1
+ * Version:           3.4.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Good Going
@@ -41,21 +41,45 @@ require_once GOOD_WP_DIR . '/includes/white-label.php';
 require_once GOOD_WP_DIR . '/includes/updater.php';
 
 /* -------------------------------------------------------------------------
- * Clients can't see, deactivate or delete this plugin. Agency users see it normally.
+ * Protected plugins: Good WP itself plus config 'client_hidden_plugins'
+ * (e.g. MainWP Child, Safe SVG). Clients don't see them on the Plugins screen and
+ * can't deactivate or delete them; agency users manage them normally.
  * ---------------------------------------------------------------------- */
+function good_wp_protected_plugins() {
+	return array_unique( array_merge( array( GOOD_WP_BASENAME ), (array) good_wp_config( 'client_hidden_plugins' ) ) );
+}
+
+// Hidden from the client's plugin list (and so from its bulk actions and update rows).
 add_filter( 'all_plugins', function ( $plugins ) {
 	if ( ! good_wp_is_agency_user() ) {
-		unset( $plugins[ GOOD_WP_BASENAME ] );
+		foreach ( good_wp_protected_plugins() as $file ) {
+			unset( $plugins[ $file ] );
+		}
 	}
 	return $plugins;
 } );
 
-add_filter( 'plugin_action_links_' . GOOD_WP_BASENAME, function ( $actions ) {
-	if ( ! good_wp_is_agency_user() ) {
+// No deactivate/delete links for clients, wherever a protected plugin is listed.
+add_filter( 'plugin_action_links', function ( $actions, $file ) {
+	if ( ! good_wp_is_agency_user() && in_array( $file, good_wp_protected_plugins(), true ) ) {
 		unset( $actions['deactivate'], $actions['delete'] );
 	}
 	return $actions;
-} );
+}, 10, 2 );
+
+// A client deactivating one anyway (e.g. a typed URL) is undone: the plugin stays active.
+// Only applies to logged-in non-agency users, so WP-CLI, cron and agency users are unaffected.
+add_filter( 'pre_update_option_active_plugins', function ( $new, $old ) {
+	if ( ! is_user_logged_in() || good_wp_is_agency_user() || ! is_array( $new ) || ! is_array( $old ) ) {
+		return $new;
+	}
+	foreach ( good_wp_protected_plugins() as $file ) {
+		if ( in_array( $file, $old, true ) && ! in_array( $file, $new, true ) ) {
+			$new[] = $file;
+		}
+	}
+	return $new;
+}, 10, 2 );
 
 /** URL of a file in good-wp/, versioned by modification time so caches refresh on change. */
 function good_wp_url( $file ) {
